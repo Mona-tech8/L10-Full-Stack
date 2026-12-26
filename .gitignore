@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Cloudflare / Wrangler caches & local secrets
+.wrangler/
+**/.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets/
+credentials*
+
+# Local binaries (never commit downloaded tools)
+cloudflared.exe
+cloudflared
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS, editor & temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+.vscode/
+.idea/

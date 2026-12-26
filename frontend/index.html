@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF7F0" />
+  <title>Mona — Technology Management Student &amp; Portfolio</title>
+  <meta
+    name="description"
+    content="Hi, I'm Mona — a Technology Management student at Bar-Ilan University interested in how technology, artificial intelligence and business come together to solve real-world problems."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Simple Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Mona — Back to top">Mona</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#live-api">Live API</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Home -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <h1 id="hero-title" class="hero-title">Hi, I'm Mona.</h1>
+        <p class="hero-subtitle">
+          Turning curiosity into creation.
+        </p>
+        <p class="hero-description">
+          I'm a Technology Management student at Bar-Ilan University, interested in how
+          technology, artificial intelligence and business come together to solve
+          real-world problems.
+        </p>
+        <p class="hero-description">
+          I enjoy exploring new ideas, experimenting with emerging technologies and
+          turning what I learn into meaningful digital projects.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me -->
+    <section class="section section-divider" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="section-label-col">
+          <h2 id="about-title" class="section-heading">About Me</h2>
+        </div>
+
+        <div class="about-content">
+          <p class="about-lead">
+            I'm interested in the connection between technology, business and
+            innovation. Through my studies and hands-on projects, I'm exploring how
+            artificial intelligence, digital tools and software development can turn
+            ideas into practical solutions.
+          </p>
+          <p class="about-text">
+            For me, learning is not just about understanding technology, but also about
+            experimenting with it, building something meaningful and understanding its
+            value.
+          </p>
+
+          <ul class="focus-tags" aria-label="Areas of interest">
+            <li>Technology Management</li>
+            <li>Artificial Intelligence</li>
+            <li>Business &amp; Innovation</li>
+            <li>Software Development</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selected Projects -->
+    <section class="section section-divider" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="projects-title" class="section-heading">Selected Projects</h2>
+          <p class="section-subtext">
+            Hands-on technical projects I've built to explore AI tooling and cloud-connected web development.
+          </p>
+        </header>
+
+        <!-- Rendered from PORTFOLIO_PROJECTS in app.js so new projects are easy to add -->
+        <div class="projects-grid" id="projects-grid" aria-live="polite">
+          <noscript>
+            <p class="noscript-note">Enable JavaScript to view the project gallery.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live API -->
+    <section class="section section-divider" id="live-api" aria-labelledby="api-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="api-title" class="section-heading">Live API</h2>
+          <p class="section-subtext">
+            Send a live request to a Cloudflare Worker and inspect the real JSON response.
+          </p>
+        </header>
+
+        <div class="api-card" id="api-card" aria-busy="false">
+          <div class="api-controls">
+            <div class="url-field">
+              <label for="worker-url-input" class="field-label">
+                Cloudflare Worker Endpoint
+              </label>
+              <div class="url-input-group">
+                <span class="http-badge">GET</span>
+                <input
+                  type="url"
+                  id="worker-url-input"
+                  class="url-input"
+                  inputmode="url"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="https://your-worker.your-subdomain.workers.dev/api"
+                  aria-describedby="worker-url-hint"
+                />
+              </div>
+              <p class="field-hint" id="worker-url-hint">
+                Enter a live Worker URL above or set
+                <code class="inline-code">PORTFOLIO_CONFIG.workerApiUrl</code> in
+                <code class="inline-code">app.js</code>.
+              </p>
+            </div>
+
+            <div class="api-buttons">
+              <button type="button" class="btn btn-primary" id="connect-btn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span>Connect to the cloud</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="reset-btn">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Real Connection Status & Response Time -->
+          <div class="api-status-bar state-idle" id="api-status-bar" role="status" aria-live="polite">
+            <div class="status-main">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" id="api-status-text">Ready to connect</span>
+            </div>
+            <div class="status-metrics" id="api-metrics" hidden>
+              <span class="metric-pill" id="metric-http"></span>
+              <span class="metric-pill" id="metric-time"></span>
+            </div>
+          </div>
+
+          <p class="api-note" id="api-note">
+            Click "Connect to the cloud" to send a live GET request to the deployed Cloudflare Worker and display the actual JSON returned by the server.
+          </p>
+
+          <!-- Real JSON Response Viewer -->
+          <div class="json-panel" id="json-panel" hidden>
+            <div class="json-header">
+              <span class="json-label" id="json-label">Server JSON Response</span>
+              <button type="button" class="copy-btn" id="copy-json-btn">
+                Copy JSON
+              </button>
+            </div>
+            <div class="json-body">
+              <pre id="json-output"><code></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clear Explanation of Frontend, Backend and Cloudflare -->
+        <div class="architecture-summary" aria-label="How Frontend, Backend and Cloudflare work together">
+          <div class="arch-item">
+            <h3>Frontend</h3>
+            <p>
+              The static interface in your browser built with HTML, CSS and JavaScript,
+              ready for hosting on Cloudflare Pages.
+            </p>
+          </div>
+          <div class="arch-item">
+            <h3>Cloudflare</h3>
+            <p>
+              A global edge network that serves the site quickly and runs lightweight
+              Cloudflare Workers close to visitors.
+            </p>
+          </div>
+          <div class="arch-item">
+            <h3>Backend</h3>
+            <p>
+              The Worker endpoint that handles incoming HTTP requests, sets CORS headers
+              and returns structured JSON data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-meta">Mona · Technology Management, Bar-Ilan University</p>
+
+      <!-- LinkedIn and GitHub links remain hidden until real URLs are configured in app.js -->
+      <div class="footer-links" id="footer-links" hidden>
+        <a
+          class="footer-link"
+          id="linkedin-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >LinkedIn</a>
+        <a
+          class="footer-link"
+          id="github-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
